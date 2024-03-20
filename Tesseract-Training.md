@@ -26,5 +26,5 @@ TRAINFILES=($(find train -name "*_default.xml" | expand_line_pathnames))
 realpath ${VALFILES[*]} | shuf > $modelname.tess/list.eval
 realpath ${TRAINFILES[*]} | shuf > $modelname.tess/list.train
 # train Tesseract model from scratch
-make -R -C $TESSTRAIN MODEL_NAME=$modelname.tess DATA_DIR=$PWD NET_SPEC='[1,120,0,1 Cr3,13,32 Mp2,2 Cr3,13,32 Mp2,2 Cr3,9,64 Mp2,2 Cr3,9,64 Lfys100 Lfx200 Lrx200 Lfx200 Lrx200 O1c###]' training traineddata DEBUG_INTERVAL=10000 &> $modelname.tess.log
+make -R -C $TESSTRAIN MODEL_NAME=$modelname.tess DATA_DIR=$PWD NET_SPEC='[1,0,0,1 Ct5,5,16 Mp3,3 Lfys100 (Lfx200 Lrx200) Lfx400 O1c###]' training traineddata MAX_ITERATIONS=500000 DEBUG_INTERVAL=10000 &> $modelname.tess.log
 ```
